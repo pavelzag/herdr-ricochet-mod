@@ -1,3 +1,5 @@
 .DS_Store
 gpui-kit.d.ts
 jsconfig.json
+*.mp4
+*.gif

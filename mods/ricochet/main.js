@@ -2307,24 +2307,24 @@ export default class RicochetMod extends View {
 
     const header = h_flex()
       .w(BOARD_W)
-      .h(34)
+      .h(32)
       .items_center()
-      .gap(6)
+      .gap(4)
       .cursor_grab()
       .child(
         div()
-          .px(7)
+          .px(6)
           .py(3)
           .rounded(5)
           .bg(style.accent)
-          .text_size(11)
+          .text_size(10)
           .font_bold()
           .text_color("#0d1017")
           .child("RICOCHET"),
       )
       .child(
         div()
-          .text_size(12)
+          .text_size(11)
           .font_semibold()
           .text_color("#ecf2ff")
           .child(hudTitle),
@@ -2334,11 +2334,11 @@ export default class RicochetMod extends View {
         el.child(
           div()
             .id("ballz-speed")
-            .px(6)
+            .px(5)
             .py(3)
             .rounded(5)
             .bg(this.speedMult === 1 ? "#2a3346" : this.speedMult === 2 ? "#fccd48" : "#f24a5c")
-            .text_size(11)
+            .text_size(10)
             .font_bold()
             .text_color(this.speedMult === 1 ? "#ecf2ff" : "#0d1017")
             .cursor_pointer()
@@ -2354,11 +2354,11 @@ export default class RicochetMod extends View {
       .child(
         div()
           .id("ballz-leaderboard-btn")
-          .px(6)
+          .px(5)
           .py(3)
           .rounded(5)
           .bg(this.showLeaderboard ? "#2b3750" : "#1e2536")
-          .text_size(11)
+          .text_size(10)
           .font_semibold()
           .text_color(this.ghAuth?.user ? "#62f5a5" : "#fccd48")
           .cursor_pointer()
@@ -2379,11 +2379,11 @@ export default class RicochetMod extends View {
       .child(
         div()
           .id("ballz-bg")
-          .px(6)
+          .px(5)
           .py(3)
           .rounded(5)
           .bg("#1e2536")
-          .text_size(11)
+          .text_size(10)
           .font_semibold()
           .text_color("#a5b4fc")
           .cursor_pointer()
@@ -2404,11 +2404,11 @@ export default class RicochetMod extends View {
       .child(
         div()
           .id("ballz-style")
-          .px(6)
+          .px(5)
           .py(3)
           .rounded(5)
           .bg("#1e2536")
-          .text_size(11)
+          .text_size(10)
           .font_semibold()
           .text_color(style.accent)
           .cursor_pointer()
@@ -2424,16 +2424,16 @@ export default class RicochetMod extends View {
             this.setStyle(this.styleIdx + 1);
             cx.notify();
           })
-          .child(`${style.id}:${style.name}`),
+          .child(`${style.id}:${style.short}`),
       )
       .child(
         div()
           .id("ballz-mute-mouse")
-          .px(6)
+          .px(5)
           .py(3)
           .rounded(5)
           .bg(this.muteMouseMove ? "#252b3b" : "#1c2a3a")
-          .text_size(11)
+          .text_size(10)
           .font_semibold()
           .text_color(this.muteMouseMove ? "#8a95b0" : "#48daff")
           .cursor_pointer()
@@ -2449,16 +2449,16 @@ export default class RicochetMod extends View {
             this.toggleMuteMouseMove();
             cx.notify();
           })
-          .child(this.muteMouseMove ? "Move:Off" : "Move:On"),
+          .child(this.muteMouseMove ? "M:Off" : "M:On"),
       )
       .when(inGame, (el) =>
         el.child(
           div()
             .id("ballz-reset")
-            .px(6)
+            .px(5)
             .py(3)
             .rounded(5)
-            .text_size(12)
+            .text_size(11)
             .text_color("#8a95b0")
             .cursor_pointer()
             .hover((s) => s.bg("#242b3c").text_color("#ecf2ff"))
@@ -2480,10 +2480,10 @@ export default class RicochetMod extends View {
         el.child(
           div()
             .id("ballz-close")
-            .px(6)
+            .px(5)
             .py(3)
             .rounded(5)
-            .text_size(12)
+            .text_size(11)
             .text_color("#8a95b0")
             .cursor_pointer()
             .hover((s) => s.bg("#3b232a").text_color("#f24a5c"))
