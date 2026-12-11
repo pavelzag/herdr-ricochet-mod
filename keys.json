@@ -1,0 +1,13 @@
+{
+  "mod:ricochet": {
+    "cmd-1": "ricochet.bg1",
+    "cmd-2": "ricochet.bg2",
+    "cmd-3": "ricochet.bg3",
+    "cmd-4": "ricochet.bg4",
+    "cmd-5": "ricochet.bg5",
+    "cmd-6": "ricochet.bg6",
+    "cmd-7": "ricochet.bg7",
+    "cmd-8": "ricochet.bg8",
+    "cmd-9": "ricochet.bg9"
+  }
+}

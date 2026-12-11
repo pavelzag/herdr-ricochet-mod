@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="450" viewBox="0 0 350 450">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b061d"/><stop offset="55%" stop-color="#280b45"/><stop offset="100%" stop-color="#6b145c"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe066"/><stop offset="50%" stop-color="#ff5e7e"/><stop offset="100%" stop-color="#b5179e"/></linearGradient>
+</defs>
+<rect width="350" height="245" fill="url(#sky)"/>
+<circle cx="175" cy="175" r="78" fill="url(#sun)" opacity="0.82"/>
+<rect x="90" y="165" width="170" height="2" fill="#2b0b44"/>
+<rect x="90" y="178" width="170" height="2" fill="#2b0b44"/>
+<rect x="90" y="190" width="170" height="3" fill="#2b0b44"/>
+<rect x="90" y="201" width="170" height="4" fill="#2b0b44"/>
+<rect x="90" y="211" width="170" height="5" fill="#2b0b44"/>
+<rect x="90" y="220" width="170" height="6" fill="#2b0b44"/>
+<rect x="90" y="228" width="170" height="7" fill="#2b0b44"/>
+<rect x="0" y="245" width="350" height="205" fill="#090414"/>
+<line x1="0" y1="245" x2="350" y2="245" stroke="#ff4fd8" stroke-width="2" opacity="0.9"/>
+<line x1="175" y1="245" x2="-345" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="-293" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="-241" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="-189" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="-137" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="-85" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="-33" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="19" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="71" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="123" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="175" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="227" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="279" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="331" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="383" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="435" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="487" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="539" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="591" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="643" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="175" y1="245" x2="695" y2="450" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="1"/>
+<line x1="0" y1="246" x2="350" y2="246" stroke="#ff4fd8" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="0" y1="250" x2="350" y2="250" stroke="#ff4fd8" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="0" y1="258" x2="350" y2="258" stroke="#ff4fd8" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="0" y1="269" x2="350" y2="269" stroke="#ff4fd8" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="0" y1="284" x2="350" y2="284" stroke="#ff4fd8" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="0" y1="302" x2="350" y2="302" stroke="#ff4fd8" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="0" y1="324" x2="350" y2="324" stroke="#ff4fd8" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="0" y1="350" x2="350" y2="350" stroke="#ff4fd8" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="0" y1="379" x2="350" y2="379" stroke="#ff4fd8" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="0" y1="412" x2="350" y2="412" stroke="#ff4fd8" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="0" y1="450" x2="350" y2="450" stroke="#ff4fd8" stroke-opacity="0.35" stroke-width="1"/>
+</svg>

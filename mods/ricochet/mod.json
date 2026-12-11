@@ -1,0 +1,19 @@
+{
+  "place": "none",
+  "title": "Ricochet",
+  "focusable": true,
+  "overlay": {
+    "kind": "window",
+    "key": "ricochet",
+    "width": 392,
+    "height": 600
+  },
+  "palette": [
+    {
+      "title": "Ricochet",
+      "command": "mod.open",
+      "args": { "name": "ricochet" },
+      "words": "game arcade brick ricochet"
+    }
+  ]
+}
