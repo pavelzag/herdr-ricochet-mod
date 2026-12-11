@@ -2,9 +2,15 @@
 
 **Ricochet** — a 60 FPS arcade brick-breaker floating window mod for **Herdr**, created by **Pavel Zagalsky** (`zagalsky@gmail.com`).
 
-![Ricochet](preview.png)
+## Demo
 
-![Ricochet Gameplay](ricochet-demo.gif)
+<p align="center">
+  <img src="ricochet-demo.gif" alt="Ricochet Gameplay Demo" width="360" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/pavelzag/herdr-ricochet-mod/raw/main/ricochet-demo.mp4">Watch HD MP4</a> · <a href="https://herdr-ballz-leaderboard.vercel.app">Global Leaderboard</a>
+</p>
 
 ## Features
 
@@ -16,6 +22,10 @@
 - **9 psychedelic hacker backgrounds** (`Cmd+1`–`Cmd+9` or click `BG1`–`BG9`): Matrix, Outrun, Acid, PCB, Mandala, Glitch, Warp, Thermal, CRT
 - Up to **5 continues** per run (`C` / `Continue`, clears bottom 3 rows)
 - Optional **GitHub-authenticated global leaderboard** (`🏆` / `T`) hosted on Vercel (`https://herdr-ballz-leaderboard.vercel.app`)
+
+## Screenshot
+
+![Ricochet](preview.png)
 
 ## Network disclosure
 
