@@ -4,6 +4,8 @@
 
 ![Ricochet](preview.png)
 
+![Ricochet Gameplay](ricochet-demo.gif)
+
 ## Features
 
 - Draggable floating window inside Herdr (`kind: "window"`, remembers position)
