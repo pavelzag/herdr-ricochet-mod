@@ -1,6 +1,8 @@
 # herdr-ricochet-mod
 
-**Ricochet** — a 60 FPS arcade brick-breaker floating window mod for **Herdr**, created by **Pavel Zagalsky** (`zagalsky@gmail.com`).
+**Ricochet** — a 60 FPS arcade brick-breaker floating window mod for **[Herdr App](https://herdr.dev)**, created by **Pavel Zagalsky** (`zagalsky@gmail.com`).
+
+> Using **Herdr TUI** (`herdr`) instead of Herdr App? Install [`herdr-ricochet`](https://github.com/pavelzag/herdr-ricochet) (`herdr plugin install pavelzag/herdr-ricochet`).
 
 ## Demo
 
@@ -11,6 +13,47 @@
 <p align="center">
   <a href="https://github.com/pavelzag/herdr-ricochet-mod/raw/main/ricochet-demo.mp4">Watch HD MP4</a> · <a href="https://herdr-ballz-leaderboard.vercel.app">Global Leaderboard</a>
 </p>
+
+## Install
+
+### Option 1: One-line installer
+
+**macOS / Linux:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/pavelzag/herdr-ricochet-mod/main/install.sh | sh
+```
+
+**Windows (PowerShell):**
+
+```powershell
+irm https://raw.githubusercontent.com/pavelzag/herdr-ricochet-mod/main/install.ps1 | iex
+```
+
+This installs `mods/ricochet` into `~/.config/herdr-app/mods/ricochet`, safely merges `Cmd+1`–`Cmd+9` background shortcuts into `keys.json` (with a `.bak` backup), and validates the mod with `herdr-app check`.
+
+### Option 2: Ask your agent inside Herdr App
+
+Paste this prompt into any agent running inside Herdr App:
+
+```text
+Read ~/.config/herdr-app/AGENTS.md, then add this mod: https://github.com/pavelzag/herdr-ricochet-mod
+```
+
+### Launch
+
+No restart needed — Herdr App live-reloads mods immediately:
+
+1. Press **`Cmd+Shift+P`** (macOS) or **`Ctrl+Shift+P`** (Linux/Windows) to open the Command Palette.
+2. Type **`Ricochet`** and press `Enter`.
+
+### Uninstall
+
+```bash
+rm -rf ~/.config/herdr-app/mods/ricochet
+```
+
+Optionally remove the `"mod:ricochet"` block from `~/.config/herdr-app/keys.json`.
 
 ## Features
 
