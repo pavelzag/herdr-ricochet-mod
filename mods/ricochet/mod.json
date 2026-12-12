@@ -5,6 +5,7 @@
   "overlay": {
     "kind": "window",
     "key": "ricochet",
+    "keep": true,
     "width": 392,
     "height": 600
   },
