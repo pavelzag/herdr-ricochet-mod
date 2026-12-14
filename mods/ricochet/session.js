@@ -54,9 +54,6 @@ export function serializeSession(state, inMenu = false) {
     speedMult: normalizeSpeed(state.speedMult),
     autoMod: Boolean(state.autoMod),
     usedAutoMod: Boolean(state.usedAutoMod || state.autoMod),
-    lastScoreMilestone: Number.isFinite(state.lastScoreMilestone)
-      ? Math.max(0, Math.floor(state.lastScoreMilestone))
-      : highestMilestone(state.score || 0),
     lastBallMilestone: Number.isFinite(state.lastBallMilestone)
       ? Math.max(0, Math.floor(state.lastBallMilestone))
       : highestMilestone(state.totalBalls || 1),
@@ -183,9 +180,6 @@ export function parseSession(raw) {
     speedMult: normalizeSpeed(raw.speedMult),
     autoMod: Boolean(raw.autoMod),
     usedAutoMod: Boolean(raw.usedAutoMod || raw.autoMod),
-    lastScoreMilestone: Number.isFinite(raw.lastScoreMilestone)
-      ? Math.max(0, Math.floor(raw.lastScoreMilestone))
-      : highestMilestone(Math.max(0, Math.floor(Number(raw.score) || 0))),
     lastBallMilestone: Number.isFinite(raw.lastBallMilestone)
       ? Math.max(0, Math.floor(raw.lastBallMilestone))
       : highestMilestone(Math.max(1, Math.floor(Number(raw.totalBalls) || 1))),

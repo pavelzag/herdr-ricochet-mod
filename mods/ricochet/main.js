@@ -211,7 +211,7 @@ export default class RicochetMod extends View {
     this.ghAuth = shared("ricochet.github") ?? shared("ballz.github") ?? null;
     this.lastRun = parseLastRun(shared("ricochet.lastRun"));
     this.autoMod = Boolean(shared("ricochet.autoMod"));
-    this.speedMult = normalizeSpeed(shared("ricochet.speedMult") ?? 1);
+    this.speedMult = 1;
 
     this.showLeaderboard = false;
     this.lbEntries = [];
@@ -246,11 +246,9 @@ export default class RicochetMod extends View {
     this.balls = [];
     this.particles = [];
 
-    // Milestone celebration state
-    this.lastScoreMilestone = 0;
+    // Milestone celebration state (balls only)
     this.lastBallMilestone = 0;
     this.celebration = null;
-    this.celebrationQueue = [];
 
     // AutoMod solver state
     this.autoSolver = null;
@@ -262,16 +260,10 @@ export default class RicochetMod extends View {
     this.saveTimer = 0;
     this.aimSaveTimer = 0;
     this.aimSaveDirty = false;
-    this.saveFlash = 0;
-    this.resumeToast = null;
     this.savedSession = parseSession(shared("ricochet.session"));
 
     if (this.savedSession && !this.savedSession.inMenu) {
       this.applySession(this.savedSession);
-      this.resumeToast = {
-        text: `Resumed R${this.round} · ${this.score} pts`,
-        timer: 2.8,
-      };
     }
 
     if (checking()) return;
@@ -346,12 +338,10 @@ export default class RicochetMod extends View {
     this.nextLaunchX = session.nextLaunchX;
     this.aimAngle = session.aimAngle;
     this.lastSide = session.lastSide;
-    this.speedMult = normalizeSpeed(session.speedMult);
+    this.speedMult = session.phase === "shooting" ? normalizeSpeed(session.speedMult) : 1;
     this.autoMod = Boolean(session.autoMod);
-    this.lastScoreMilestone = session.lastScoreMilestone ?? highestMilestone(this.score);
     this.lastBallMilestone = session.lastBallMilestone ?? highestMilestone(this.totalBalls);
     this.celebration = null;
-    this.celebrationQueue = [];
     this.bricks = session.bricks.map((b) => ({ ...b, flash: 0 }));
     this.pickups = session.pickups.map((p) => ({ ...p, pulse: 0 }));
     this.balls = session.balls.map((b) => ({
@@ -376,7 +366,6 @@ export default class RicochetMod extends View {
       if (snap) {
         this.savedSession = parseSession(snap);
         persistShared("ricochet.session", snap);
-        this.saveFlash = 0.7;
       }
       return;
     }
@@ -407,36 +396,11 @@ export default class RicochetMod extends View {
     return this.usedAutoMod ? this.bestScore : Math.max(this.score, this.bestScore);
   }
 
-  triggerMilestone(value, kind) {
-    if (this.celebration) {
-      // If same kind and higher value, upgrade immediately; otherwise queue cleanly
-      if (this.celebration.kind === kind && value > this.celebration.value) {
-        this.celebration = createCelebration(value, kind);
-      } else {
-        const existingIdx = this.celebrationQueue.findIndex((q) => q.kind === kind);
-        if (existingIdx >= 0) {
-          if (value > this.celebrationQueue[existingIdx].value) {
-            this.celebrationQueue[existingIdx] = { value, kind };
-          }
-        } else {
-          this.celebrationQueue.push({ value, kind });
-        }
-      }
-      return;
-    }
-    this.celebration = createCelebration(value, kind);
-  }
-
   checkMilestones() {
-    const scoreM = highestMilestone(this.score);
-    if (scoreM > this.lastScoreMilestone) {
-      this.lastScoreMilestone = scoreM;
-      this.triggerMilestone(scoreM, "score");
-    }
     const ballM = highestMilestone(this.totalBalls);
     if (ballM > this.lastBallMilestone) {
       this.lastBallMilestone = ballM;
-      this.triggerMilestone(ballM, "balls");
+      this.celebration = createCelebration(ballM);
     }
   }
 
@@ -455,10 +419,6 @@ export default class RicochetMod extends View {
       this.newBest = false;
     }
     this.saveSession(false);
-    this.resumeToast = {
-      text: `Resumed R${this.round} · ${this.score} pts`,
-      timer: 2.2,
-    };
   }
 
   resetAutoSolver() {
@@ -557,7 +517,6 @@ export default class RicochetMod extends View {
     this.ballsToLaunch = 0;
     this.drag = null;
     this.celebration = null;
-    this.celebrationQueue = [];
     this.resetAutoSolver();
     this.clearHeldKeys();
     if (this.demoBalls.length === 0) {
@@ -585,6 +544,7 @@ export default class RicochetMod extends View {
     this.nextLaunchX = null;
     this.aimAngle = STRAIGHT_UP + 0.22;
     this.lastSide = 1;
+    this.speedMult = 1;
     this.bricks = [];
     this.pickups = [];
     this.balls = [];
@@ -593,11 +553,8 @@ export default class RicochetMod extends View {
     this.saveTimer = 0;
     this.aimSaveDirty = false;
     this.aimSaveTimer = 0;
-    this.resumeToast = null;
-    this.lastScoreMilestone = 0;
     this.lastBallMilestone = 0;
     this.celebration = null;
-    this.celebrationQueue = [];
     this.resetAutoSolver();
     this.startNextRound();
   }
@@ -609,6 +566,7 @@ export default class RicochetMod extends View {
     this.balls = [];
     this.ballsToLaunch = 0;
     this.pendingExtra = 0;
+    this.speedMult = 1;
     this.continues += 1;
     this.drag = null;
     this.resetAutoSolver();
@@ -757,7 +715,6 @@ export default class RicochetMod extends View {
   cycleSpeed() {
     const idx = SPEED_STEPS.indexOf(this.speedMult);
     this.speedMult = SPEED_STEPS[(idx + 1) % SPEED_STEPS.length];
-    persistShared("ricochet.speedMult", this.speedMult);
     if (this.autoState === "locked") {
       this.autoDelay = Math.min(this.autoDelay, clamp(0.28 / this.speedMult, 0.04, 0.28));
     }
@@ -990,6 +947,7 @@ export default class RicochetMod extends View {
       this.launchX = clamp(this.nextLaunchX, 0.45, COLS - 0.45);
       this.nextLaunchX = null;
     }
+    this.speedMult = 1;
     this.saveTimer = 0;
     this.resetAutoSolver();
     this.phase = "aiming";
@@ -1072,21 +1030,9 @@ export default class RicochetMod extends View {
     this.animTime += realDt;
     let dirty = false;
 
-    if (this.saveFlash > 0) {
-      this.saveFlash = Math.max(0, this.saveFlash - realDt);
-      dirty = true;
-    }
-    if (this.resumeToast) {
-      this.resumeToast.timer -= realDt;
-      if (this.resumeToast.timer <= 0) {
-        this.resumeToast = null;
-      }
-      dirty = true;
-    }
     if (this.celebration) {
       if (!stepCelebration(this.celebration, realDt)) {
-        const next = this.celebrationQueue.shift();
-        this.celebration = next ? createCelebration(next.value, next.kind) : null;
+        this.celebration = null;
       }
       dirty = true;
     }
@@ -1293,7 +1239,6 @@ export default class RicochetMod extends View {
           b.hp -= 1;
           b.flash = 0.085;
           this.score += 1;
-          this.checkMilestones();
 
           const col = brickColor(Math.max(1, b.hp));
           const count = b.hp === 0 ? 7 : 2;
@@ -2519,32 +2464,6 @@ export default class RicochetMod extends View {
       if (this.celebration && !this.showLeaderboard) {
         this.renderCelebration(board);
       }
-
-      // Brief resume notification banner at top of playfield
-      if (this.resumeToast && !this.showLeaderboard) {
-        board.child(
-          div()
-            .absolute()
-            .left(0)
-            .top(8)
-            .w(BOARD_W)
-            .flex()
-            .justify_center()
-            .child(
-              div()
-                .px(10)
-                .py(4)
-                .rounded(6)
-                .bg("#101a28ee")
-                .border(1)
-                .border_color("#48daff")
-                .text_size(10)
-                .font_semibold()
-                .text_color("#48daff")
-                .child(`● ${this.resumeToast.text}`),
-            ),
-        );
-      }
     }
 
     // Boot splash overlay
@@ -3120,7 +3039,7 @@ export default class RicochetMod extends View {
             .text_size(11)
             .text_color("#8a95b0")
             .cursor_pointer()
-            .tooltip("Close (saves session)")
+            .tooltip("Close")
             .hover((s) => s.bg("#3b232a").text_color("#f24a5c"))
             .on_mouse_down("left", (_e, cx) => {
               cx.stop_propagation();
@@ -3152,12 +3071,6 @@ export default class RicochetMod extends View {
     } else if (this.autoMod && this.phase === "shooting") {
       statusLabel = "AI Active";
       statusColor = "#62f5a5";
-    } else if (inGame) {
-      statusLabel = "● Saved";
-      statusColor = this.saveFlash > 0 ? "#62f5a5" : "#4e5b78";
-    } else if (this.savedSession) {
-      statusLabel = `● R${this.savedSession.round} Saved`;
-      statusColor = "#48daff";
     }
 
     const toolbar = h_flex()

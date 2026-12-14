@@ -35,8 +35,8 @@ export function withAlpha(hex, alpha) {
   return `${hex.slice(0, 7)}${byte}`;
 }
 
-export function milestoneTheme(value, kind) {
-  const isBalls = kind === "balls";
+export function milestoneTheme(value) {
+  const num = formatMilestoneNumber(value);
   if (value >= 5000) {
     return {
       tier: 4,
@@ -45,8 +45,8 @@ export function milestoneTheme(value, kind) {
       secondary: "#48daff",
       glow: "#fccd48",
       palette: RAINBOW,
-      kicker: isBalls ? "✦ BALL SWARM OVERDRIVE ✦" : "✦ LEGENDARY MILESTONE ✦",
-      subtitle: isBalls ? `${formatMilestoneNumber(value)} BALLS · COSMIC SWARM!` : `${formatMilestoneNumber(value)} PTS · GODLIKE!`,
+      kicker: "✦ BALL SWARM OVERDRIVE ✦",
+      subtitle: `${num} BALLS · COSMIC SWARM!`,
     };
   }
   if (value >= 1000) {
@@ -57,12 +57,8 @@ export function milestoneTheme(value, kind) {
       secondary: "#b57bff",
       glow: "#48daff",
       palette: ["#ff4fd8", "#b57bff", "#48daff", "#fccd48", "#ffffff"],
-      kicker: isBalls ? "✦ MEGA SWARM ✦" : "✦ MEGA MILESTONE ✦",
-      subtitle: isBalls
-        ? `${formatMilestoneNumber(value)} BALLS · UNSTOPPABLE!`
-        : value >= 2500
-          ? `${formatMilestoneNumber(value)} PTS · UNSTOPPABLE!`
-          : `${formatMilestoneNumber(value)} PTS · THOUSAND CLUB!`,
+      kicker: "✦ MEGA SWARM ✦",
+      subtitle: value >= 2500 ? `${num} BALLS · LEGENDARY!` : `${num} BALLS · UNSTOPPABLE!`,
     };
   }
   if (value >= 250) {
@@ -73,12 +69,8 @@ export function milestoneTheme(value, kind) {
       secondary: "#ff7b29",
       glow: "#ffe46b",
       palette: ["#fccd48", "#ff7b29", "#ff4fd8", "#62f5a5", "#ffffff"],
-      kicker: isBalls ? "✦ BALL SWARM ✦" : "✦ HOT STREAK ✦",
-      subtitle: isBalls
-        ? `${formatMilestoneNumber(value)} BALLS · POWER SURGE!`
-        : value >= 500
-          ? `${formatMilestoneNumber(value)} PTS · SUPERSTAR!`
-          : `${formatMilestoneNumber(value)} PTS · ON FIRE!`,
+      kicker: "✦ BALL SWARM ✦",
+      subtitle: value >= 500 ? `${num} BALLS · SUPERSTAR!` : `${num} BALLS · POWER SURGE!`,
     };
   }
   return {
@@ -88,12 +80,8 @@ export function milestoneTheme(value, kind) {
     secondary: "#62f5a5",
     glow: "#a5f3fc",
     palette: ["#48daff", "#62f5a5", "#fccd48", "#b57bff", "#ffffff"],
-    kicker: isBalls ? "✦ BALL MILESTONE ✦" : "✦ MILESTONE REACHED ✦",
-    subtitle: isBalls
-      ? `${formatMilestoneNumber(value)} BALLS · GROWING STRONG!`
-      : value >= 100
-        ? `${formatMilestoneNumber(value)} PTS · CENTURY!`
-        : `${formatMilestoneNumber(value)} PTS · WARMING UP!`,
+    kicker: "✦ BALL MILESTONE ✦",
+    subtitle: value >= 100 ? `${num} BALLS · CENTURY!` : `${num} BALLS · SWARM RISING!`,
   };
 }
 
@@ -128,10 +116,10 @@ function spawnFireworkBurst(celeb, cx, cy, count) {
 }
 
 /**
- * Creates a live celebratory animation state for a milestone (`value`, `kind`: "score" | "balls").
+ * Creates a live celebratory animation state for a ball-count milestone (`value`).
  */
-export function createCelebration(value, kind = "score") {
-  const theme = milestoneTheme(value, kind);
+export function createCelebration(value) {
+  const theme = milestoneTheme(value);
   const duration = 2.45;
   const pal = theme.palette;
   const centerX = BOARD_W / 2;
@@ -178,7 +166,6 @@ export function createCelebration(value, kind = "score") {
 
   const celeb = {
     value,
-    kind,
     label: `×${formatMilestoneNumber(value)}`,
     theme,
     age: 0,

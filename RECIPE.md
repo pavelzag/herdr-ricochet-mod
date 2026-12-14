@@ -9,8 +9,8 @@ A 60 FPS arcade brick-breaker floating window mod for Herdr, created by Pavel Za
 - **Floating window (`392×600` px):** Deep slate frame (`#0d1017`, 10px rounded corners, 16px padding) that stays on top of the workspace without dimming it.
 - **Draggable header bar (`28px` tall) & Tactical control toolbar (`26px` tall):**
   - Header left: `RICOCHET` style-accent badge and `R<round> · ×<balls> · HI <best>` status text.
-  - Header right: `🏆` leaderboard toggle, `↻` reset (in-game), and `✕` close (saves session before closing).
-  - Toolbar: `⚡ AUTO` / `AUTO` AutoMod toggle (`O`), persistent `1×`/`2×`/`4×`/`8×` speed pill (`F`), `BG1`–`BG9` background switcher (`Cmd+1`–`Cmd+9`), `1:Name` style switcher (`1`–`9`), `M:On` / `M:Off` hover-aim toggle (`M`), and live `AI Aiming…` / `AI Locked` / `● Saved` status indicator.
+  - Header right: `🏆` leaderboard toggle, `↻` reset (in-game), and `✕` close.
+  - Toolbar: `⚡ AUTO` / `AUTO` AutoMod toggle (`O`), `1×`/`2×`/`4×`/`8×` speed pill (`F`, reverts to `1×` after each round), `BG1`–`BG9` background switcher (`Cmd+1`–`Cmd+9`), `1:Name` style switcher (`1`–`9`), `M:On` / `M:Off` hover-aim toggle (`M`), and live `AI Aiming…` / `AI Locked` / `AI Active` status when AutoMod is on.
 - **Playfield (`350×450` px, `7×9` grid of `50×50` px cells):**
   - Full-color SVG psychedelic hacker background layer (`bg1.svg`–`bg9.svg`: Matrix, Outrun, Acid, PCB, Mandala, Glitch, Warp, Thermal, CRT) behind a `#090b1136` readability veil and danger line at row 8 (`#1c2230`, pulsing `#7a2430` / `#f24a5c` when bricks reach row 7).
   - Rounded numbered bricks (`5.5%` cell padding, 7px radius, 8-tier color palette `#44d682` → `#38c6f4`, flashing `#ffffff` for 85ms on hit) and pulsing green `+1` extra-ball pickup rings (`#62f5a5`).
@@ -27,9 +27,9 @@ A 60 FPS arcade brick-breaker floating window mod for Herdr, created by Pavel Za
   - `↑` / `↓` (`W` / `S` / `K` / `J`) steepen or flatten the angle on the active side.
   - Clicking an unfocused window focuses it without firing; shooting by mouse requires a deliberate drag (`>= 10px`) and release (right-click or `Esc` cancels). Hover aiming defaults to `Move:Off` (`M` toggles).
 - **AutoMod (`O` / `⚡ AUTO`):** Non-blocking two-stage coarse-to-fine physics solver (`auto-solver.js`) that evaluates candidate angles (uniform sweep + brick centers/corners + open ceiling channels + `+1` pickups + wall bounces), refines the top 6 peaks with exact circle-AABB simulation, prioritizes eliminating lethal row-7 bricks and row-6 threats, briefly telegraphs the locked angle, and fires automatically. Speed (`1×`–`8×`), backgrounds (`Cmd+1`–`Cmd+9`), and ball styles (`1`–`9`) remain freely switchable at any time. Any run that enables AutoMod is marked `usedAutoMod` (persisted in session) and excluded from local `bestRound`/`bestScore` updates and global leaderboard submissions.
-- **Milestone Celebrations (`celebration.js`):** Triggers tiered non-blocking fireworks, shockwave rings, fluttering confetti, twinkling stars, and an elastic bounce-in milestone banner whenever score or ball count reaches `50, 100, 250, 500, 1000, 2500, 5000, 10000, ...`.
-- **Session Save & Recovery (`session.js`):** Persists the active game state (`ricochet.session`) on round start, shot launch, every 1.5s while shooting, aim settle, continue, speed/AutoMod changes, menu pause, and `close()`. Reopening after a stop, reload, or crash restores the exact round, bricks, pickups, in-flight balls, angle, speed, and AutoMod state.
-- **Shooting & Physics:** Sub-stepped (`<= 0.004s`) circle-vs-AABB collision with brick damage, burst particles, 10-point interpolated ball motion trails, persistent `F`/`Space` speed toggle (`1× → 2× → 4× → 8×`), and `B` early ball recall.
+- **Milestone Celebrations (`celebration.js`):** Triggers tiered non-blocking fireworks, shockwave rings, fluttering confetti, twinkling stars, and an elastic bounce-in milestone banner whenever total ball count reaches `×50, ×100, ×250, ×500, ×1000, ×2500, ×5000, ×10000, ...`.
+- **Session Save & Recovery (`session.js`):** Silently persists the active game state (`ricochet.session`) on round start, shot launch, every 1.5s while shooting, aim settle, continue, AutoMod changes, menu pause, and `close()`. Reopening after a stop, reload, or crash restores the exact round, bricks, pickups, in-flight balls, angle, and AutoMod state.
+- **Shooting & Physics:** Sub-stepped (`<= 0.004s`) circle-vs-AABB collision with brick damage, burst particles, 10-point interpolated ball motion trails, `F`/`Space` speed toggle (`1× → 2× → 4× → 8×`, auto-reverts to `1×` when the round finishes), and `B` early ball recall.
 - **Styles (`1`–`9`) & Backgrounds (`Cmd+1`–`Cmd+9`):** Switches live between 9 ball + trail themes (`1:Classic`, `2:Fireball`, `3:Laser`, `4:Rainbow`, `5:Plasma`, `6:Matrix`, `7:Solar`, `8:Retro`, `9:Ghost`) and 9 SVG backgrounds (`Cmd+1`–`Cmd+9` or clicking `BG1`–`BG9`).
 - **Game Over & Continues:** Up to **5 continues** per run (`Continue (N)` button or `C` / `Enter`), clearing the bottom three rows while preserving round/balls/score; `Main Menu` returns to the HUD with your achieved score.
 - **Network & GitHub Auth:** Only runs when clicking `🏆` / pressing `T` or syncing a personal best while signed in; uses `https://herdr-ballz-leaderboard.vercel.app` and GitHub Device Flow (`read:user`), and `mailto:zagalsky@gmail.com` when clicking the feedback email link.
@@ -44,7 +44,7 @@ A 60 FPS arcade brick-breaker floating window mod for Herdr, created by Pavel Za
 - `mods/ricochet/session.js` — Session and last-run serialization, validation, and recovery helpers.
 - `mods/ricochet/bg1.svg`–`bg9.svg` — 9 full-color vector backgrounds.
 - `keys.json` — `"mod:ricochet"` bindings for `cmd-1`..`cmd-9`.
-- Persistent shared keys: `ricochet.best`, `ricochet.bestScore`, `ricochet.style`, `ricochet.bg`, `ricochet.muteMouseMove`, `ricochet.github`, `ricochet.autoMod`, `ricochet.speedMult`, `ricochet.session`, `ricochet.lastRun`.
+- Persistent shared keys: `ricochet.best`, `ricochet.bestScore`, `ricochet.bestContinues`, `ricochet.style`, `ricochet.bg`, `ricochet.muteMouseMove`, `ricochet.github`, `ricochet.autoMod`, `ricochet.session`, `ricochet.lastRun`.
 
 ## Watch out
 
