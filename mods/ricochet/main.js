@@ -33,8 +33,8 @@ import {
 } from "./celebration.js";
 import { normalizeSpeed, parseLastRun, parseSession, serializeLastRun, serializeSession } from "./session.js";
 
-// Up/down moves the aim this many times faster than left/right.
-const ELEVATION_SENSITIVITY = 2.5;
+// Up/down moves the aim this many times faster than before (Shift keeps fine control at 1x).
+const ELEVATION_SENSITIVITY = 1.5;
 
 const BACKGROUNDS = [
   { id: 1, name: "Matrix", file: "mods/ricochet/bg1.svg" },
@@ -661,7 +661,7 @@ export default class RicochetMod extends View {
 
   adjustElevation(delta) {
     if (this.phase !== "aiming" || this.autoMod) return;
-    delta *= ELEVATION_SENSITIVITY;
+    if (!this.held.shift) delta *= ELEVATION_SENSITIVITY;
     if (delta > 0) {
       if (this.aimAngle < STRAIGHT_UP) {
         this.aimAngle = Math.min(STRAIGHT_UP, this.aimAngle + delta);
